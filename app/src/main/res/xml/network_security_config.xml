@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- บังคับ HTTPS ทุกการเชื่อมต่อ (Android 9+ ค่าเริ่มต้นเป็นแบบนี้อยู่แล้ว) -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

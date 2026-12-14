@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    
+<item
+        android:id="@+id/bottom_home"
+        android:icon="@drawable/ic_refresh"
+        android:title="เช็คอัปเดต"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/bottom_settings"
+        android:icon="@drawable/ic_settings"
+        android:title="ตั้งค่า"
+        app:showAsAction="always"/>
+
+    <item
+        android:id="@+id/bottom_more"
+        android:icon="@drawable/ic_more"
+        android:title="เมนู"
+        app:showAsAction="always"/>
+</menu>

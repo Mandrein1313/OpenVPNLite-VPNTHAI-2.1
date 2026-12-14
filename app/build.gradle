@@ -1,0 +1,115 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    // namespace ต้องตรงกับโฟลเดอร์ Java (com/vpnthai/app)
+    namespace "com.vpnthai.app"
+
+    // อัปเดตเป็น SDK รุ่นปัจจุบัน (Android 16 / API 36)
+    compileSdk 36
+
+    defaultConfig {
+        // ชื่อแพ็กเกจที่ติดตั้งบนเครื่อง
+        applicationId "com.vpnthai.app"
+
+        minSdk 23
+        targetSdk 36
+
+        // ต้องมากกว่าเวอร์ชันเดิม (1) เพื่อติดตั้งทับได้โดยไม่ต้องถอนก่อน
+        versionCode 4
+        versionName "2.1.1"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        vectorDrawables.useSupportLibrary = true
+
+        buildConfigField "String", "FLAVOR", "\"\""
+
+        ndk {
+            // armeabi (ARMv5) เลิกใช้แล้วใน Android รุ่นใหม่
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+    }
+
+    signingConfigs {
+        // คีย์สำหรับเซ็น APK (อยู่ในโฟลเดอร์ keystore/ ของโปรเจกต์)
+        release {
+            storeFile file("../keystore/release.jks")
+            storePassword "vpnthai2026"
+            keyAlias "vpnthai"
+            keyPassword "vpnthai2026"
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            signingConfig signingConfigs.release
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+        debug {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE*', 'META-INF/NOTICE*']
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['src/main/java/lib']
+        }
+    }
+
+
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+            all {
+                // ถ้าเครื่องไม่มีเน็ต ให้เปิด 2 บรรทัดนี้ชี้ไปที่โฟลเดอร์ jar ของ Robolectric
+                // systemProperty 'robolectric.offline', 'true'
+                // systemProperty 'robolectric.dependency.dir', '/path/to/robolectric-deps'
+            }
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'com.google.android.material:material:1.12.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'androidx.core:core:1.15.0'
+    implementation 'androidx.annotation:annotation:1.9.1'
+
+    // zip4j 2.x (แทน jar 1.3.1 เดิมใน libs/ ที่เลิกใช้และมีช่องโหว่ Zip Slip)
+    implementation 'net.lingala.zip4j:zip4j:2.11.6'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.14.1'
+    testImplementation 'androidx.test:core:1.6.1'
+
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+}

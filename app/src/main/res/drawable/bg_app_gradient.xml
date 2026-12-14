@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ฐานสีกรมเข้ม -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#0B1530"
+                android:centerColor="#0A1226"
+                android:endColor="#060A16"
+                android:type="linear" />
+        </shape>
+    </item>
+    <!-- แสงเรืองด้านบน -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.5"
+                android:centerY="0.0"
+                android:gradientRadius="720dp"
+                android:startColor="#3322D3EE"
+                android:centerColor="#141E40A8"
+                android:endColor="#00101828"
+                android:type="radial" />
+        </shape>
+    </item>
+</layer-list>
